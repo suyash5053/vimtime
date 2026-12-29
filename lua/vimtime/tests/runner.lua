@@ -1,13 +1,13 @@
 -- Test runner for vimtime
 
-local data_dir = vim.fn.stdpath("data") .. "/vimtime"
+local data_dir = vim.fn.tempname()
 vim.fn.mkdir(data_dir, "p")
 local data_file = data_dir .. "/data.json"
 
 -- Setup modules
-local todo = require("todo")
-local timer = require("timer")
-local report = require("report")
+local todo = require("vimtime.todo")
+local timer = require("vimtime.timer")
+local report = require("vimtime.report")
 
 todo.setup(data_file)
 timer.setup(data_file)
@@ -33,7 +33,6 @@ print("=== Phase 4: Integration Tests ===\n")
 
 -- Cleanup function to remove all todos
 local function cleanup()
-	local data_file = vim.fn.stdpath("data") .. "/vimtime/data.json"
 	todo.setup(data_file)
 	local todos = todo.list()
 	for _, t in ipairs(todos) do
@@ -122,24 +121,52 @@ run("timer.complete calculates duration", function()
 	local t = todo.get(id)
 	assert(t.time_spent >= 0, "time_spent should be >= 0")
 	assert(#t.time_entries == 1, "should have one time entry")
+	-- Verify duration matches actual elapsed time (paused interval excluded)
+	assert(t.time_entries[1].duration >= 15, "duration should be >= 15s")
 end)
 
 -- Report tests
 print("\n--- Report Tests ---")
 cleanup()
+-- Create completed todos with known dates and durations for report tests
+local completed_todos = {}
 run("report.daily", function()
+	local id = todo.create("daily report test").id
+	todo.get(id).created = vim.fn.strftime('%Y-%m-%d', vim.uv.now())
+	todo.get(id).status = 'complete'
+	todo.get(id).time_spent = 30
+	todo.get(id).time_entries = { { started = vim.fn.strftime('%Y-%m-%d %H:%M:%S', vim.uv.now()), paused = nil, completed = vim.fn.strftime('%Y-%m-%d %H:%M:%S', vim.uv.now()), duration = 30 } }
 	local summary = report.daily()
-	assert(summary, "daily should return summary")
+	assert(summary:find("Daily summary"), "daily should return summary")
+	assert(summary:find("daily report test"), "daily should include completed todo")
+	assert(summary:find("30"), "daily should include time spent")
+	completed_todos[1] = id
 end)
 
 run("report.weekly", function()
+	local id = todo.create("weekly report test").id
+	todo.get(id).created = vim.fn.strftime('%Y-%m-%d', vim.uv.now())
+	todo.get(id).status = 'complete'
+	todo.get(id).time_spent = 45
+	todo.get(id).time_entries = { { started = vim.fn.strftime('%Y-%m-%d %H:%M:%S', vim.uv.now()), paused = nil, completed = vim.fn.strftime('%Y-%m-%d %H:%M:%S', vim.uv.now()), duration = 45 } }
 	local summary = report.weekly()
-	assert(summary, "weekly should return summary")
+	assert(summary:find("Weekly summary"), "weekly should return summary")
+	assert(summary:find("weekly report test"), "weekly should include completed todo")
+	assert(summary:find("45"), "weekly should include time spent")
+	completed_todos[2] = id
 end)
 
 run("report.all", function()
+	local id = todo.create("all report test").id
+	todo.get(id).created = vim.fn.strftime('%Y-%m-%d', vim.uv.now())
+	todo.get(id).status = 'complete'
+	todo.get(id).time_spent = 60
+	todo.get(id).time_entries = { { started = vim.fn.strftime('%Y-%m-%d %H:%M:%S', vim.uv.now()), paused = nil, completed = vim.fn.strftime('%Y-%m-%d %H:%M:%S', vim.uv.now()), duration = 60 } }
 	local summary = report.all()
-	assert(summary, "all should return summary")
+	assert(summary:find("All time summary"), "all should return summary")
+	assert(summary:find("all report test"), "all should include completed todo")
+	assert(summary:find("60"), "all should include time spent")
+	completed_todos[3] = id
 end)
 
 -- Edge cases
@@ -153,6 +180,11 @@ run("delete nonexistent", function()
 	local ok = todo.delete("nonexistent-id")
 	assert(not ok, "should return false for nonexistent todo")
 end)
+
+-- Cleanup completed todos
+for _, id in ipairs(completed_todos) do
+	todo.delete(id)
+end
 
 print("\n=== Summary ===")
 print("Tests run: " .. tests_run)

@@ -7,9 +7,9 @@ local M = {}
 local DATA_FILE = vim.fn.stdpath("data") .. "/vimtime/data.json"
 
 -- Load modules
-local todo = require("todo")
-local timer = require("timer")
-local report = require("report")
+local todo = require("vimtime.todo")
+local timer = require("vimtime.timer")
+local report = require("vimtime.report")
 
 -- Register commands
 function M.setup(opts)

@@ -73,4 +73,4 @@
 
 - Branch: `phase-4-integration`
 - Committed and pushed to origin
-- PR: https://github.com/suyash5053/vimtime/pull/new/phase-4-integration
+- PR: https://github.com/suyash5053/vimtime/pull/phase-4-integration

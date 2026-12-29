@@ -68,10 +68,17 @@ function M.complete(id)
       if t.status == 'active' then
         t.status = 'complete'
         t.completed = now
-        -- Calculate duration from started to now
-        local started_unix = vim.fn.str2nr(t.started)
-        local completed_unix = now_unix
-        t.time_spent = (completed_unix - started_unix) / 1000
+        -- Parse full timestamp strings (started and now use same format)
+        local started = t.started
+        local completed = now
+        -- Convert to seconds since epoch using date parsing
+        local function parse_timestamp(ts)
+          local year, month, day, hour, min, sec = string.match(ts, '%d-%d-%d %d:%d:%d')
+          return os.time { year = tonumber(year), month = tonumber(month), day = tonumber(day), hour = tonumber(hour), min = tonumber(min), sec = tonumber(sec) }
+        end
+        local started_sec = parse_timestamp(started)
+        local completed_sec = parse_timestamp(completed)
+        t.time_spent = (completed_sec - started_sec)
         table.insert(t.time_entries, {
           started = t.started,
           paused = t.paused,
