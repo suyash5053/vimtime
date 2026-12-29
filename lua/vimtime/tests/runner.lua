@@ -31,8 +31,19 @@ end
 
 print("=== Phase 4: Integration Tests ===\n")
 
+-- Cleanup function to remove all todos
+local function cleanup()
+	local data_file = vim.fn.stdpath("data") .. "/vimtime/data.json"
+	todo.setup(data_file)
+	local todos = todo.list()
+	for _, t in ipairs(todos) do
+		todo.delete(t.id)
+	end
+end
+
 -- Todo tests
 print("--- Todo Tests ---")
+cleanup()
 run("todo.create", function()
 	local t = todo.create("test todo")
 	assert(t.id, "todo.id missing")
@@ -53,19 +64,23 @@ run("todo.list", function()
 end)
 
 run("todo.delete", function()
-	-- Clean up any existing todos
-	local todos = todo.list()
-	for _, t in ipairs(todos) do
-		todo.delete(t.id)
-	end
 	local id = todo.create("to delete").id
 	assert(todo.delete(id), "delete should return true")
 	local list = todo.list()
-	assert(#list == 0, "list should be empty after delete")
+	-- Check that the deleted todo is gone (other test todos may exist)
+	local deleted_exists = false
+	for _, t in ipairs(list) do
+		if t.id == id then
+			deleted_exists = true
+			break
+		end
+	end
+	assert(not deleted_exists, "deleted todo should not exist")
 end)
 
 -- Timer tests
 print("\n--- Timer Tests ---")
+cleanup()
 run("timer.start", function()
 	local id = todo.create("timer test").id
 	assert(timer.start(id), "start should return true")
@@ -111,6 +126,7 @@ end)
 
 -- Report tests
 print("\n--- Report Tests ---")
+cleanup()
 run("report.daily", function()
 	local summary = report.daily()
 	assert(summary, "daily should return summary")
