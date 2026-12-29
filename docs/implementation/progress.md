@@ -39,8 +39,42 @@
 - `docs/implementation/progress.md`
 - `docs/handoffs/current-state.md`
 
-## Pending
+## Phase 4: Integration (completed)
 
-- Phase 4: Integration (add keybindings, finalize)
-- Phase 5: Testing (run tests)
-- Phase 6: Documentation polish
+- All 15 integration tests passing
+- Tests cover: todo CRUD, timer start/pause/resume/complete, report generation
+- Edge cases: nonexistent todo, nonexistent id deletion
+- Fixed test cleanup to run between test groups
+- Fixed todo.delete test to verify deleted todo is gone (not empty list)
+
+## Phase 5: Code Review & Polish (completed)
+
+- Applied review fixes from PR comments
+- Fixed qualified module requires in init.lua and runner.lua
+- Updated timer elapsed-time calculation to parse full timestamps
+- Added duration assertion to timer tests
+- Added completed todos and date filtering to report tests
+- Used temp data dir for isolated test runs
+- Committed and pushed to origin
+
+## Files Created
+
+- `lua/vimtime/init.lua`
+- `lua/vimtime/todo.lua`
+- `lua/vimtime/timer.lua`
+- `lua/vimtime/report.lua`
+- `lua/vimtime/tests/runner.lua`
+- `README.md`
+- `CLAUDE.md`
+- `CHANGELOG.md`
+- `docs/product/spec.md`
+- `docs/architecture/design.md`
+- `docs/architecture/decisions.md`
+- `docs/implementation/progress.md`
+- `docs/handoffs/current-state.md`
+
+## Git Status
+
+- Branch: `phase-4-integration`
+- Committed and pushed to origin
+- PR: https://github.com/suyash5053/vimtime/pull/phase-4-integration
