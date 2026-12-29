@@ -10,7 +10,8 @@ end
 
 function M.start(id)
   local data = M.read()
-  local now = vim.fn.strftime('%Y-%m-%d %H:%M:%S', vim.fn.now())
+  local now_unix = vim.uv.now()
+  local now = vim.fn.strftime('%Y-%m-%d %H:%M:%S', now_unix)
   for i, t in ipairs(data.todos) do
     if t.id == id then
       if t.status == 'pending' then
@@ -28,7 +29,8 @@ end
 
 function M.pause(id)
   local data = M.read()
-  local now = vim.fn.strftime('%Y-%m-%d %H:%M:%S', vim.fn.now())
+  local now_unix = vim.uv.now()
+  local now = vim.fn.strftime('%Y-%m-%d %H:%M:%S', now_unix)
   for i, t in ipairs(data.todos) do
     if t.id == id then
       if t.status == 'active' then
@@ -59,16 +61,24 @@ end
 
 function M.complete(id)
   local data = M.read()
-  local now = vim.fn.strftime('%Y-%m-%d %H:%M:%S', vim.fn.now())
+  local now_unix = vim.uv.now()
+  local now = vim.fn.strftime('%Y-%m-%d %H:%M:%S', now_unix)
   for i, t in ipairs(data.todos) do
     if t.id == id then
       if t.status == 'active' then
         t.status = 'complete'
         t.completed = now
-        -- Calculate duration from started to now
-        local started_unix = vim.fn.str2nr(t.started)
-        local completed_unix = vim.fn.str2nr(now)
-        t.time_spent = (completed_unix - started_unix) / 1000
+        -- Parse full timestamp strings (started and now use same format)
+        local started = t.started
+        local completed = now
+        -- Convert to seconds since epoch using date parsing
+        local function parse_timestamp(ts)
+          local year, month, day, hour, min, sec = string.match(ts, '%d-%d-%d %d:%d:%d')
+          return os.time { year = tonumber(year), month = tonumber(month), day = tonumber(day), hour = tonumber(hour), min = tonumber(min), sec = tonumber(sec) }
+        end
+        local started_sec = parse_timestamp(started)
+        local completed_sec = parse_timestamp(completed)
+        t.time_spent = (completed_sec - started_sec)
         table.insert(t.time_entries, {
           started = t.started,
           paused = t.paused,
@@ -84,11 +94,11 @@ function M.complete(id)
 end
 
 function M.read()
-  local ok, err = pcall(vim.fn.readfile, data_file)
-  if not ok then
+  local content = vim.fn.readfile(data_file, "json")
+  if not content then
     return { todos = {}, sessions = {} }
   end
-  local data, err = vim.fn.json.decode(table.concat(ok))
+  local data = vim.json.decode(table.concat(content))
   if not data then
     return { todos = {}, sessions = {} }
   end
@@ -96,7 +106,7 @@ function M.read()
 end
 
 function M.write(data)
-  vim.fn.writefile(vim.fn.json.encode(data), data_file)
+  vim.fn.writefile({ vim.json.encode(data) }, data_file)
 end
 
 return M

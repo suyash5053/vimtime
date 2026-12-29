@@ -10,9 +10,10 @@ end
 
 function M.create(desc)
   local data = M.read()
-  local now = vim.fn.strftime('%Y-%m-%d %H:%M:%S', vim.fn.now())
+  local now_unix = vim.uv.now()
+  local now = vim.fn.strftime('%Y-%m-%d %H:%M:%S', now_unix)
   local todo = {
-    id = vim.fn.strftime('%Y%m%d%H%M%S', now) .. vim.fn.random(),
+    id = vim.fn.strftime('%Y%m%d%H%M%S', now_unix) .. math.random(1000, 9999),
     description = desc,
     status = 'pending',
     created = now,
@@ -55,11 +56,11 @@ function M.get(id)
 end
 
 function M.read()
-  local ok, err = pcall(vim.fn.readfile, data_file)
-  if not ok then
+  local content = vim.fn.readfile(data_file, "json")
+  if not content then
     return { todos = {}, sessions = {} }
   end
-  local data, err = vim.fn.json.decode(table.concat(ok))
+  local data = vim.json.decode(table.concat(content))
   if not data then
     return { todos = {}, sessions = {} }
   end
@@ -67,7 +68,7 @@ function M.read()
 end
 
 function M.write(data)
-  vim.fn.writefile(vim.fn.json.encode(data), data_file)
+  vim.fn.writefile({ vim.json.encode(data) }, data_file)
 end
 
 return M
