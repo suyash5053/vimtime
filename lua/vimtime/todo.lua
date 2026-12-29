@@ -10,11 +10,12 @@ end
 
 function M.create(desc)
   local data = M.read()
+  local now = vim.fn.strftime('%Y-%m-%d %H:%M:%S', vim.fn.now())
   local todo = {
-    id = vim.fn.strftime('%Y%m%d%H%M%S', vim.fn.strftime('%Y-%m-%d %H:%M:%S', {})) .. vim.fn.random(),
+    id = vim.fn.strftime('%Y%m%d%H%M%S', now) .. vim.fn.random(),
     description = desc,
     status = 'pending',
-    created = vim.fn.strftime('%Y-%m-%d %H:%M:%S', {}),
+    created = now,
     started = nil,
     paused = nil,
     completed = nil,

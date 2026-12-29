@@ -10,7 +10,7 @@ end
 
 function M.daily()
   local data = M.read()
-  local today = vim.fn.strftime('%Y-%m-%d', {})
+  local today = vim.fn.strftime('%Y-%m-%d', vim.fn.now())
   local summary = {}
   for _, t in ipairs(data.todos) do
     if t.status == 'complete' then
@@ -25,12 +25,12 @@ end
 
 function M.weekly()
   local data = M.read()
-  local week_start = vim.fn.strftime('%Y-%m-%d', { '%Y-W%V', '%u' })
+  local today_week = vim.fn.strftime('%Y-W%V', vim.fn.now())
   local summary = {}
   for _, t in ipairs(data.todos) do
     if t.status == 'complete' then
       local created_date = vim.fn.strftime('%Y-%m-%d', t.created)
-      if vim.fn.strftime('%Y-W%V', created_date) == vim.fn.strftime('%Y-W%V', {}) then
+      if vim.fn.strftime('%Y-W%V', created_date) == today_week then
         summary[t.description] = (summary[t.description] or 0) + t.time_spent
       end
     end

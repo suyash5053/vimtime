@@ -1,0 +1,10 @@
+# Data file
+.vimtime/data.json
+
+# Python (from autoload/)
+*.pyc
+__pycache__/
+
+# OS files
+.DS_Store
+Thumbs.db
