@@ -57,7 +57,18 @@
 - Used temp data dir for isolated test runs
 - Committed and pushed to origin
 
-## Files Created
+## Phase 6: Launch (in progress)
+
+- Merged phase-4-integration to feature branch
+- Updated CHANGELOG for release
+- Created PR #6 for review
+- Tests require Neovim runtime (run via `:lua require('vimtime.tests').run()`)
+
+## Next
+
+- Review PR #6
+- Merge to main after approval
+- Publish release
 
 - `lua/vimtime/init.lua`
 - `lua/vimtime/todo.lua`
