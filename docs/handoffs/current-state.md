@@ -37,7 +37,12 @@
 
 ### Next Step
 
-Phase 5: Code Review & Polish
-- Review code quality and architecture
-- Consider merging to main after manual review
-- Update documentation if needed
+Phase 6: Launch (in progress)
+- PR #6 created for review
+- Tests require Neovim runtime
+- Ready for merge to main after approval
+
+### Git Status
+
+- Branch: `feature/phase-5-review`
+- PR: https://github.com/suyash5053/vimtime/pull/6
