@@ -47,11 +47,15 @@
 - Fixed test cleanup to run between test groups
 - Fixed todo.delete test to verify deleted todo is gone (not empty list)
 
-## Phase 5: Code Review & Polish (next)
+## Phase 5: Code Review & Polish (completed)
 
-- Review code quality and architecture
-- Consider merging to main after manual review
-- Update documentation if needed
+- Applied review fixes from PR comments
+- Fixed qualified module requires in init.lua and runner.lua
+- Updated timer elapsed-time calculation to parse full timestamps
+- Added duration assertion to timer tests
+- Added completed todos and date filtering to report tests
+- Used temp data dir for isolated test runs
+- Committed and pushed to origin
 
 ## Files Created
 
