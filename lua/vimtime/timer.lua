@@ -73,7 +73,7 @@ function M.complete(id)
         local completed = now
         -- Convert to seconds since epoch using date parsing
         local function parse_timestamp(ts)
-          local year, month, day, hour, min, sec = string.match(ts, '(%d)-(%d)-(%d) (%d):(%d):(%d)')
+          local year, month, day, hour, min, sec = string.match(ts, '(%d+)-(%d+)-(%d+) (%d+):(%d+):(%d+)')
           return os.time { year = tonumber(year), month = tonumber(month), day = tonumber(day), hour = tonumber(hour), min = tonumber(min), sec = tonumber(sec) }
         end
         local started_sec = parse_timestamp(started)
