@@ -44,12 +44,14 @@
 - All 15 integration tests passing
 - Tests cover: todo CRUD, timer start/pause/resume/complete, report generation
 - Edge cases: nonexistent todo, nonexistent id deletion
+- Fixed test cleanup to run between test groups
+- Fixed todo.delete test to verify deleted todo is gone (not empty list)
 
-## Phase 5: Testing (completed)
+## Phase 5: Code Review & Polish (next)
 
-- Integration tests: 15/15 passing
-
-## Phase 6: Documentation polish (in progress)
+- Review code quality and architecture
+- Consider merging to main after manual review
+- Update documentation if needed
 
 ## Files Created
 

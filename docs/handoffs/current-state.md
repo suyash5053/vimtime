@@ -8,6 +8,8 @@
 - Test runner: `lua/vimtime/tests/runner.lua`
 - Tests cover: todo CRUD, timer start/pause/resume/complete, report generation
 - Edge cases: nonexistent todo, nonexistent id deletion
+- Fixed test cleanup to run between test groups
+- Fixed todo.delete test to verify deleted todo is gone (not empty list)
 
 ### Test Results
 
@@ -27,16 +29,15 @@
 - `start without todo`: ✓
 - `delete nonexistent`: ✓
 
-### Files Modified
-
-- `lua/vimtime/tests/runner.lua`: Fixed timer tests to use proper todo lifecycle
-
 ### Git Status
 
 - Branch: `phase-4-integration`
 - Committed and pushed to origin
-- PR: https://github.com/suyash5053/vimtime/pull/new/phase-4-integration
+- PR: https://github.com/suyash5053/vimtime/pull/2
 
 ### Next Step
 
-Merge `phase-4-integration` into `dev` branch, then review for main
+Phase 5: Code Review & Polish
+- Review code quality and architecture
+- Consider merging to main after manual review
+- Update documentation if needed
