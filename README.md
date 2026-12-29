@@ -10,7 +10,7 @@ Lightweight todo and time-tracking plugin for Neovim.
 
 ## Installation
 
-**Requirements:** Neovim 0.9+
+**Requirements:** Neovim 0.10+
 
 Add to your `init.lua`:
 

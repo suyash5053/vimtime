@@ -44,7 +44,7 @@
 - Merged phase-4-integration to feature branch
 - Updated CHANGELOG for release
 - Created PR #6 for review
-- Tests require Neovim runtime (run via `:lua require('vimtime.tests').run()`)
+- Tests require Neovim runtime (run via `:lua require('vimtime.tests')()`)
 
 ## Next
 

@@ -31,9 +31,9 @@
 
 ### Git Status
 
-- Branch: `phase-4-integration`
+- Branch: `feature/phase-5-review`
 - Committed and pushed to origin
-- PR: https://github.com/suyash5053/vimtime/pull/2
+- PR: https://github.com/suyash5053/vimtime/pull/6
 
 ### Next Step
 
@@ -41,8 +41,3 @@ Phase 6: Launch (in progress)
 - PR #6 created for review
 - Tests require Neovim runtime
 - Ready for merge to main after approval
-
-### Git Status
-
-- Branch: `feature/phase-5-review`
-- PR: https://github.com/suyash5053/vimtime/pull/6

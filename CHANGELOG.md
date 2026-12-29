@@ -16,4 +16,5 @@
 
 ### Fixed
 - Deprecated API usage (vim.fn.now → vim.uv.now, vim.fn.json → vim.json)
+- Timestamp parsing in timer.complete (capture groups for date components)
 - Test edge cases (nonexistent todo, nonexistent id deletion)
