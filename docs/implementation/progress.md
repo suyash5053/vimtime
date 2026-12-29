@@ -21,24 +21,6 @@
 - Created `docs/handoffs/current-state.md`
 - Created tests: `lua/vimtime/tests/`
 
-## Files Created
-
-- `lua/vimtime/init.lua`
-- `lua/vimtime/todo.lua`
-- `lua/vimtime/timer.lua`
-- `lua/vimtime/report.lua`
-- `lua/vimtime/tests/todo_spec.lua`
-- `lua/vimtime/tests/timer_spec.lua`
-- `lua/vimtime/tests/report_spec.lua`
-- `lua/vimtime/tests/init.lua`
-- `README.md`
-- `CLAUDE.md`
-- `CHANGELOG.md`
-- `docs/product/spec.md`
-- `docs/architecture/design.md`
-- `docs/implementation/progress.md`
-- `docs/handoffs/current-state.md`
-
 ## Phase 4: Integration (completed)
 
 - All 15 integration tests passing
@@ -69,6 +51,8 @@
 - Review PR #6
 - Merge to main after approval
 - Publish release
+
+## Files Created
 
 - `lua/vimtime/init.lua`
 - `lua/vimtime/todo.lua`
