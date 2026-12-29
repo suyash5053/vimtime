@@ -10,7 +10,7 @@ end
 
 function M.daily()
   local data = M.read()
-  local today = vim.fn.strftime('%Y-%m-%d', vim.fn.now())
+  local today = vim.fn.strftime('%Y-%m-%d', vim.uv.now())
   local summary = {}
   for _, t in ipairs(data.todos) do
     if t.status == 'complete' then
@@ -20,12 +20,13 @@ function M.daily()
       end
     end
   end
-  return 'Daily summary (' .. today .. '):\n' .. vim.fn.json.encode(summary, { indent = 2 })
+  return 'Daily summary (' .. today .. '):\n' .. vim.json.encode(summary, { indent = 2 })
 end
 
 function M.weekly()
   local data = M.read()
-  local today_week = vim.fn.strftime('%Y-W%V', vim.fn.now())
+  local today = vim.uv.now()
+  local today_week = vim.fn.strftime('%Y-W%V', today)
   local summary = {}
   for _, t in ipairs(data.todos) do
     if t.status == 'complete' then
@@ -35,7 +36,7 @@ function M.weekly()
       end
     end
   end
-  return 'Weekly summary:\n' .. vim.fn.json.encode(summary, { indent = 2 })
+  return 'Weekly summary:\n' .. vim.json.encode(summary, { indent = 2 })
 end
 
 function M.all()
@@ -46,15 +47,15 @@ function M.all()
       summary[t.description] = (summary[t.description] or 0) + t.time_spent
     end
   end
-  return 'All time summary:\n' .. vim.fn.json.encode(summary, { indent = 2 })
+  return 'All time summary:\n' .. vim.json.encode(summary, { indent = 2 })
 end
 
 function M.read()
-  local ok, err = pcall(vim.fn.readfile, data_file)
-  if not ok then
+  local content = vim.fn.readfile(data_file, "json")
+  if not content then
     return { todos = {}, sessions = {} }
   end
-  local data, err = vim.fn.json.decode(table.concat(ok))
+  local data = vim.json.decode(table.concat(content))
   if not data then
     return { todos = {}, sessions = {} }
   end

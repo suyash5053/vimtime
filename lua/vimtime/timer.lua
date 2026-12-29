@@ -10,7 +10,8 @@ end
 
 function M.start(id)
   local data = M.read()
-  local now = vim.fn.strftime('%Y-%m-%d %H:%M:%S', vim.fn.now())
+  local now_unix = vim.uv.now()
+  local now = vim.fn.strftime('%Y-%m-%d %H:%M:%S', now_unix)
   for i, t in ipairs(data.todos) do
     if t.id == id then
       if t.status == 'pending' then
@@ -28,7 +29,8 @@ end
 
 function M.pause(id)
   local data = M.read()
-  local now = vim.fn.strftime('%Y-%m-%d %H:%M:%S', vim.fn.now())
+  local now_unix = vim.uv.now()
+  local now = vim.fn.strftime('%Y-%m-%d %H:%M:%S', now_unix)
   for i, t in ipairs(data.todos) do
     if t.id == id then
       if t.status == 'active' then
@@ -59,7 +61,8 @@ end
 
 function M.complete(id)
   local data = M.read()
-  local now = vim.fn.strftime('%Y-%m-%d %H:%M:%S', vim.fn.now())
+  local now_unix = vim.uv.now()
+  local now = vim.fn.strftime('%Y-%m-%d %H:%M:%S', now_unix)
   for i, t in ipairs(data.todos) do
     if t.id == id then
       if t.status == 'active' then
@@ -67,7 +70,7 @@ function M.complete(id)
         t.completed = now
         -- Calculate duration from started to now
         local started_unix = vim.fn.str2nr(t.started)
-        local completed_unix = vim.fn.str2nr(now)
+        local completed_unix = now_unix
         t.time_spent = (completed_unix - started_unix) / 1000
         table.insert(t.time_entries, {
           started = t.started,
@@ -84,11 +87,11 @@ function M.complete(id)
 end
 
 function M.read()
-  local ok, err = pcall(vim.fn.readfile, data_file)
-  if not ok then
+  local content = vim.fn.readfile(data_file, "json")
+  if not content then
     return { todos = {}, sessions = {} }
   end
-  local data, err = vim.fn.json.decode(table.concat(ok))
+  local data = vim.json.decode(table.concat(content))
   if not data then
     return { todos = {}, sessions = {} }
   end
@@ -96,7 +99,7 @@ function M.read()
 end
 
 function M.write(data)
-  vim.fn.writefile(vim.fn.json.encode(data), data_file)
+  vim.fn.writefile({ vim.json.encode(data) }, data_file)
 end
 
 return M
