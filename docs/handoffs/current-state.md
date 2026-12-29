@@ -37,7 +37,7 @@
 
 ### Next Step
 
-Phase 6: Launch (in progress)
-- PR #6 created for review
-- Tests require Neovim runtime
-- Ready for merge to main after approval
+Phase 6: Launch (ready for merge)
+- PR #6 ready for review
+- All coderabbit findings resolved
+- Ready to merge to main
