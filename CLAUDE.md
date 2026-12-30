@@ -2,8 +2,8 @@
 
 ## Project State
 
-- **Phase**: Phase 5 (Code Review & Polish)
-- **Target**: Neovim 0.9+
+- **Phase**: Phase 6 (Launch)
+- **Target**: Neovim 0.10+
 - **Language**: Lua
 - **Storage**: `~/.config/vimtime/data.json` (JSON)
 
@@ -88,9 +88,7 @@
 5. **Don't assume tests pass** - Always verify test results from bash output
 6. **Don't expect list to be empty after delete** - Tests may have leftover todos from previous tests; check that deleted item is gone, not that list is empty
 
-## Lessons Learned
+## Git Credentials
 
-- Tests run in same process - artifacts persist between tests
-- Always add cleanup() between test groups
-- Fix tests, don't delete them
-- Read test output before making changes
+- User: suyash5053
+- Email: suyashsrivastava5053@gmail.com
