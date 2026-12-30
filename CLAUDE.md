@@ -2,8 +2,8 @@
 
 ## Project State
 
-- **Phase**: Phase 5 (Code Review & Polish)
-- **Target**: Neovim 0.9+
+- **Phase**: Phase 6 (Launch)
+- **Target**: Neovim 0.10+
 - **Language**: Lua
 - **Storage**: `~/.config/vimtime/data.json` (JSON)
 
